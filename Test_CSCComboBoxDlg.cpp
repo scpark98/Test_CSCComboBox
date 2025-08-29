@@ -68,6 +68,7 @@ BEGIN_MESSAGE_MAP(CTestCSCComboBoxDlg, CDialogEx)
 	ON_WM_SYSCOMMAND()
 	ON_WM_PAINT()
 	ON_WM_QUERYDRAGICON()
+	ON_CBN_SELCHANGE(IDC_COMBO, &CTestCSCComboBoxDlg::OnCbnSelChangeCombo)
 END_MESSAGE_MAP()
 
 
@@ -107,10 +108,12 @@ BOOL CTestCSCComboBoxDlg::OnInitDialog()
 	m_combo.set_font_size(14);
 	m_combo.set_line_height(28);
 
-	for (int i = 0; i < 10; i++)
+	for (int i = 0; i < 20; i++)
 	{
-		m_combo.add(_T("testtesttesttesttesttesttesttesttesttesttesttesttesttesttest") + i2S(i), get_random_gcolor());
+		m_combo.add(i2S(i, false, false, 3) + duplicate_str(_T("test "), i + 1), get_random_gcolor());
 	}
+
+	m_combo.set_tooltip_text(_T("default tooltip text\nmultiline tooltip"));
 
 	return TRUE;  // 포커스를 컨트롤에 설정하지 않으면 TRUE를 반환합니다.
 }
@@ -164,3 +167,8 @@ HCURSOR CTestCSCComboBoxDlg::OnQueryDragIcon()
 	return static_cast<HCURSOR>(m_hIcon);
 }
 
+
+void CTestCSCComboBoxDlg::OnCbnSelChangeCombo()
+{
+	m_combo.set_tooltip_text(m_combo.get_cur_text());
+}

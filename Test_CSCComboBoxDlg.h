@@ -34,4 +34,5 @@ protected:
 	DECLARE_MESSAGE_MAP()
 public:
 	CSCComboBox m_combo;
+	afx_msg void OnCbnSelChangeCombo();
 };
