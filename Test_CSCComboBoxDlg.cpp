@@ -62,6 +62,7 @@ void CTestCSCComboBoxDlg::DoDataExchange(CDataExchange* pDX)
 {
 	CDialogEx::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_COMBO, m_combo);
+	DDX_Control(pDX, IDC_COMBO2, m_combo2);
 }
 
 BEGIN_MESSAGE_MAP(CTestCSCComboBoxDlg, CDialogEx)
@@ -105,12 +106,16 @@ BOOL CTestCSCComboBoxDlg::OnInitDialog()
 
 	// TODO: 여기에 추가 초기화 작업을 추가합니다.
 
-	m_combo.set_font_size(14);
-	m_combo.set_line_height(28);
+	//m_combo.set_font_size(14);
+	m_combo.set_line_height(20);
+
+	CString str;
 
 	for (int i = 0; i < 20; i++)
 	{
-		m_combo.add(i2S(i, false, false, 3) + duplicate_str(_T("test "), i + 1), get_random_gcolor());
+		str = i2S(i, false, false, 3) + duplicate_str(_T("test "), i + 1);
+		m_combo.add(str, get_random_gcolor());
+		m_combo2.AddString(str);
 	}
 
 	m_combo.set_tooltip_text(_T("default tooltip text\nmultiline tooltip"));
@@ -170,5 +175,5 @@ HCURSOR CTestCSCComboBoxDlg::OnQueryDragIcon()
 
 void CTestCSCComboBoxDlg::OnCbnSelChangeCombo()
 {
-	m_combo.set_tooltip_text(m_combo.get_cur_text());
+	m_combo.set_tooltip_text(m_combo.get_text());
 }

@@ -35,4 +35,5 @@ protected:
 public:
 	CSCComboBox m_combo;
 	afx_msg void OnCbnSelChangeCombo();
+	CComboBox m_combo2;
 };
