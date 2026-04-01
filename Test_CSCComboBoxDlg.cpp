@@ -63,6 +63,7 @@ void CTestCSCComboBoxDlg::DoDataExchange(CDataExchange* pDX)
 	CDialogEx::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_COMBO, m_combo);
 	DDX_Control(pDX, IDC_COMBO2, m_combo2);
+	DDX_Control(pDX, IDC_COMBO_NORMAL, m_combo_normal);
 }
 
 BEGIN_MESSAGE_MAP(CTestCSCComboBoxDlg, CDialogEx)
@@ -106,19 +107,37 @@ BOOL CTestCSCComboBoxDlg::OnInitDialog()
 
 	// TODO: 여기에 추가 초기화 작업을 추가합니다.
 
+	m_combo.set_color_theme(CSCColorTheme::color_theme_dark_gray);
+	//m_combo.m_theme.cr_text = Gdiplus::Color::Red;
 	//m_combo.set_font_size(14);
-	m_combo.set_line_height(20);
+	m_combo.set_line_height(12);
 
 	CString str;
+
+	m_combo.set_as_font_combo();
+	m_combo.set_text_color(Gdiplus::Color::Red);
+	m_combo.set_back_color(Gdiplus::Color::RoyalBlue);
+	m_combo.set_tooltip_text(_T("test for default tooltip text\nmultiline tooltip"));
+
+	m_combo_normal.set_text_color(Gdiplus::Color::Black);
+	m_combo_normal.set_back_color(Gdiplus::Color::White);
+	m_combo_normal.set_line_height(12);
 
 	for (int i = 0; i < 20; i++)
 	{
 		str = i2S(i, false, false, 3) + duplicate_str(_T("test "), i + 1);
-		m_combo.add(str, get_random_gcolor());
+		m_combo_normal.add(str, get_random_gcolor());
 		m_combo2.AddString(str);
 	}
+	m_combo_normal.SetCurSel(0);
+	m_combo_normal.EnableWindow(FALSE);
 
-	m_combo.set_tooltip_text(_T("default tooltip text\nmultiline tooltip"));
+
+
+	//동적으로 생성할 경우
+	m_combo_dynamic.Create(WS_CHILD | CBS_DROPDOWN | CBS_OWNERDRAWFIXED | CBS_HASSTRINGS | WS_VSCROLL | WS_TABSTOP | WS_VISIBLE,
+		CRect(10, 5, 200, 500), this, 0);
+	m_combo_dynamic.set_as_font_combo();
 
 	return TRUE;  // 포커스를 컨트롤에 설정하지 않으면 TRUE를 반환합니다.
 }

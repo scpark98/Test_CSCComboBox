@@ -13,6 +13,8 @@ class CTestCSCComboBoxDlg : public CDialogEx
 public:
 	CTestCSCComboBoxDlg(CWnd* pParent = nullptr);	// 표준 생성자입니다.
 
+	CSCComboBox		m_combo_dynamic;
+
 // 대화 상자 데이터입니다.
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_TEST_CSCCOMBOBOX_DIALOG };
@@ -34,6 +36,7 @@ protected:
 	DECLARE_MESSAGE_MAP()
 public:
 	CSCComboBox m_combo;
+	CSCComboBox m_combo_normal;
 	afx_msg void OnCbnSelChangeCombo();
 	CComboBox m_combo2;
 };

@@ -10,6 +10,8 @@
 #define IDC_COMBO1                      1000
 #define IDC_COMBO                       1000
 #define IDC_COMBO2                      1001
+#define IDC_COMBO3                      1003
+#define IDC_COMBO_NORMAL                1003
 
 // Next default values for new objects
 // 
