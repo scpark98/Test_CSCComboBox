@@ -194,5 +194,5 @@ HCURSOR CTestCSCComboBoxDlg::OnQueryDragIcon()
 
 void CTestCSCComboBoxDlg::OnCbnSelChangeCombo()
 {
-	m_combo.set_tooltip_text(m_combo.get_text());
+	m_combo.set_tooltip_text(m_combo.get_cur_sel_text());
 }
